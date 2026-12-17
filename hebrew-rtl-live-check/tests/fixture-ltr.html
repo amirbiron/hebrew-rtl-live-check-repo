@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>Page without dir</title>
+<style>
+  body { font: 18px/1.6 sans-serif; margin: 0; }
+  #narrow { width: 300px; margin-left: 40px; border-left: 4px solid #999; }
+  #late { visibility: hidden; margin-top: 1500px; }
+  #late.shown { visibility: visible; }
+</style>
+</head>
+<body>
+<div id="narrow">Portfolio</div>
+<h3 id="hebrew-title">כותרת בעברית בדף בלי dir.</h3>
+<div id="late">טקסט שמופיע רק בגלילה</div>
+<script>
+  new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('shown'))).observe(document.getElementById('late'));
+</script>
+</body>
+</html>

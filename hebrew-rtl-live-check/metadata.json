@@ -1,0 +1,40 @@
+{
+  "author": "amirbiron",
+  "version": "1.0.0",
+  "category": "localization",
+  "tags": {
+    "he": [
+      "ימין-לשמאל",
+      "עברית",
+      "דו-כיווני",
+      "בדיקת-ממשק",
+      "Playwright",
+      "ביקורת-אתר"
+    ],
+    "en": [
+      "rtl",
+      "hebrew",
+      "bidi",
+      "ui-testing",
+      "playwright",
+      "site-audit"
+    ]
+  },
+  "display_name": {
+    "he": "בדיקת עברית ו-RTL בדף חי",
+    "en": "Hebrew RTL Live Check"
+  },
+  "display_description": {
+    "he": "בודק איך אתר מציג עברית בפועל, בדפדפן אמיתי. סקריפט מצורף מודד את הדף (טלפונים וטווחים הפוכים, פיסוק שקופץ בשמות באנגלית, עברית בקופסה משמאל לימין, עיצוב שלא השתקף, תווי בקרה נסתרים), והסוכן שופט את העובדות עם צילומי מסך ומחזיר דוח עם הצעות תיקון. השתמשו כשרוצים לבדוק תצוגת RTL או עברית בדף או באתר, מקומי או ציבורי, במחשב ובנייד. מתקן רק אחרי אישור. לא לכתיבת קוד RTL (לזה יש את hebrew-rtl-best-practices) ולא לאפליקציות נייטיב.",
+    "en": "Checks how a site really displays Hebrew, in a real browser. A bundled script measures the page (reversed phone numbers and ranges, punctuation that jumps in English names, Hebrew inside LTR boxes, styles that do not mirror, hidden control characters), and the agent judges the facts with screenshots and returns a report with suggested fixes. Use when you want to check RTL or Hebrew display on a local or public page, on desktop and mobile widths. Fixes only after approval. Not for writing RTL code (use hebrew-rtl-best-practices) or native mobile apps."
+  },
+  "supported_agents": [
+    "claude-code",
+    "cursor",
+    "github-copilot",
+    "windsurf",
+    "opencode",
+    "codex",
+    "gemini-cli"
+  ]
+}

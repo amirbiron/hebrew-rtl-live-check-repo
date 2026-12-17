@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>דף בדיקה ל-rtl_probe</title>
+<style>
+  body { font: 18px/1.6 sans-serif; margin: 0; padding: 24px; }
+  section { margin-block-end: 24px; }
+  .box { background: #eef; padding: 8px; }
+  .toast { position: fixed; inset-block-end: 16px; width: 200px; background: #333; color: #fff; padding: 8px; }
+  #toast-bad { left: 16px; }
+  #toast-good { inset-inline-start: 16px; inset-block-end: 80px; }
+  #side-bad { margin-left: 40px; }
+  #side-good { margin-inline-start: 40px; }
+  #card-bad { border-left: 4px solid crimson; padding: 8px; }
+  #card-good { border-inline-end: 4px solid seagreen; padding: 8px; }
+  #pad-bad { padding-left: 32px; padding-right: 4px; }
+  #code-island { border-left: 3px solid #999; padding-left: 8px; }
+  #radius-bad { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+  #radius-good { border-start-start-radius: 12px; border-end-start-radius: 12px; }
+  #radius-even { border-radius: 12px; }
+  #trunc { width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #align-left { text-align: left; }
+  #override { unicode-bidi: bidi-override; direction: rtl; }
+  button svg { width: 20px; height: 20px; }
+  #wrap-phone { width: 92px; }
+  #wrap-phone-ok { width: 80px; }
+  /* 120px fits both tags in LTR; in RTL the first one is a hair wider and the second drops a line */
+  #tags { width: 120.2px; }
+  #tags span { display: inline-block; width: 60px; }
+  html[dir="rtl"] #tags span:first-child { width: 60.4px; }
+  #plain-window { position: fixed; inset: 0; background: rgba(0,0,0,.02); pointer-events: auto; }
+</style>
+</head>
+<body>
+
+<section>
+  <div id="side-bad" class="box">סרגל צד עם מרווח פיזי משמאל (באג)</div>
+  <div id="side-good" class="box">סרגל צד עם מרווח לוגי (תקין)</div>
+  <div id="card-bad" class="box">כרטיס עם פס הדגשה פיזי משמאל (באג)</div>
+  <div id="card-good" class="box">כרטיס עם פס הדגשה לוגי בצד הסוף (תקין)</div>
+  <div id="pad-bad" class="box">פדינג פיזי לא סימטרי (באג)</div>
+  <div id="radius-bad" class="box">פינות מעוגלות פיזיות בצד אחד (באג)</div>
+  <div id="radius-good" class="box">פינות מעוגלות לוגיות בצד ההתחלה (תקין)</div>
+  <div id="radius-even" class="box">פינות מעוגלות בכל הצדדים (תקין)</div>
+  <pre id="code-island" dir="ltr">const x = 1; // LTR island, not a bug</pre>
+  <p id="align-left">פסקה בעברית שמיושרת לשמאל (באג)</p>
+  <p id="align-left-span" style="text-align: left"><span>פסקה שהטקסט שלה בתוך span (באג)</span></p>
+  <pre id="align-code" dir="ltr" style="text-align: left">print("<span dir="rtl">טקסט בתוך קוד (תקין)</span>")</pre>
+  <div id="card-children" class="box" style="border-left: 6px solid crimson"><div id="card-child-title">כותרת בתוך כרטיס עם פס פיזי</div><div id="card-child-bad" style="margin-left: 30px">ילד עם מרווח פיזי משלו (באג)</div></div>
+</section>
+
+<section>
+  <p id="seq-range-space">המחיר בין 10 - 20 שקלים</p>
+  <p id="seq-range-endash">המחיר בין 10&ndash;20 שקלים</p>
+  <p id="seq-range-hyphen">המחיר בין 10-20 שקלים</p>
+  <p id="seq-phone-space">התקשרו: 050 321 4450</p>
+  <p id="seq-phone-hyphen">התקשרו: 050-321-4450</p>
+  <p id="seq-phone-intl">התקשרו: +972 50-123-4567</p>
+  <p id="seq-phone-isolated">התקשרו: <span dir="ltr">050 321 4450</span></p>
+  <p id="seq-date">תאריך: 14/12/2026</p>
+  <p id="pct-tight">הנחה של 50% היום</p>
+  <p id="pct-space">הנחה של 50 % היום</p>
+</section>
+
+<section>
+  <table>
+    <tr>
+      <td id="cell-phone-space">050 321 4450</td>
+      <td id="cell-phone-hyphen">050-321-4450</td>
+      <td id="cell-datetime">14/12/2026 21:05</td>
+      <td id="cell-date-range">14/12/2026 - 16/12/2026</td>
+      <td id="cell-pct">30 %</td>
+    </tr>
+  </table>
+  <div id="ltr-hebrew" style="direction: ltr"><p>הערה בתוך קופסה שהוגדרה משמאל לימין (באג).</p><p>עוד שורה באותה קופסה.</p></div>
+  <p id="wrap-phone">050 321 4450</p>
+  <p id="wrap-phone-ok">050-321-4450</p>
+  <div id="tags"><span>קבוע</span><span id="tag-second">רדום</span></div>
+  <ul>
+    <li id="punct-ltd">Acme Holdings Ltd.</li>
+    <li id="punct-excl">Premium!</li>
+    <li id="punct-plus">C++</li>
+    <li id="punct-at">@dana_levi</li>
+    <li id="punct-env">.env</li>
+    <li id="punct-in-hebrew">הערה: <span id="punct-in-hebrew-name">Acme Ltd.</span></li>
+    <li id="punct-isolated"><bdi>Acme Holdings Ltd.</bdi></li>
+    <li id="punct-brackets">Dana Levi (Tel Aviv)</li>
+    <li id="punct-pair">(Tel Aviv Township)</li>
+    <li id="punct-quotes">"Acme Holdings"</li>
+    <li id="punct-label">Email:</li>
+    <li id="punct-hebrew-sentence">אנחנו עובדים עם GitHub.</li>
+  </ul>
+  <div id="ltr-island" dir="ltr"><div id="ltr-island-child" style="width: 40%; margin-left: 20px; border-left: 4px solid #999">Block in an LTR area</div><span style="position: absolute; left: 300px; width: 30px">abs</span></div>
+  <div id="ltr-with-rtl-inside" dir="ltr">Label: <span dir="rtl">ערך בעברית (תקין)</span></div>
+</section>
+
+<section>
+  <p id="ctl-text">שלום&#x200F; עולם</p>
+  <span id="ctl-attr" title="&#x202E;abc">כותרת עם תו בקרה</span>
+  <div id="trunc">הקישור: https://www.w3.org/International/articles/inline-bidi-markup/</div>
+  <span id="override">שלום John</span>
+</section>
+
+<section>
+  <button id="btn-next" aria-label="הבא"><svg id="icon-next" class="icon-chevron-left" viewBox="0 0 20 20"><path d="M12 4 L6 10 L12 16" stroke="black" fill="none"/></svg></button>
+  <button id="btn-prev" aria-label="הקודם"><svg id="icon-prev" class="icon-chevron-left" style="transform: scaleX(-1)" viewBox="0 0 20 20"><path d="M12 4 L6 10 L12 16" stroke="black" fill="none"/></svg></button>
+  <a id="link-more" href="#">עוד <svg id="icon-more" class="icon-arrow-left" width="20" height="20" viewBox="0 0 20 20"><path d="M12 4 L6 10 L12 16" stroke="black" fill="none"/></svg></a>
+  <button id="btn-play" aria-label="נגן"><svg id="icon-play" class="icon-play" viewBox="0 0 20 20"><path d="M6 4 L16 10 L6 16 Z"/></svg></button>
+</section>
+
+<section>
+  <input id="field-plain" value="john@example.com">
+  <input id="field-email" type="email" dir="ltr" value="dana@example.com">
+  <textarea id="field-auto" dir="auto">טקסט חופשי</textarea>
+  <textarea id="field-seq">לחזור בין 10:00 - 12:00, נפגשנו 14/12/2026 21:05, טלפון 050-321-4450</textarea>
+</section>
+
+<div id="toast-bad" class="toast">הודעה קופצת (באג)</div>
+<div id="toast-good" class="toast">הודעה קופצת (תקין)</div>
+
+<div id="plain-window"><div dir="rtl">חלון שבנוי מ-div בלי role</div></div>
+
+</body>
+</html>
